@@ -74,6 +74,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return n
     }
 
+    /** datas em que fez cada treino de futebol (uma por dia) */
+    private fun footballDates(f: Football): Set<String> = prefs.getStringSet(f.key, emptySet())!!
+
+    private fun markFootball(f: Football) {
+        val dates = HashSet(footballDates(f))
+        dates.add(LocalDate.now().toString())
+        prefs.edit().putStringSet(f.key, dates).apply()
+    }
+
     private fun trainedToday() = LocalDate.now().toString() in prefs.getStringSet("dates", emptySet())!!
 
     // ---------------- ciclo de vida ----------------
@@ -162,6 +171,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             root.addView(hint("Você já treinou hoje. Se quiser, pode adiantar o próximo dia."))
         }
 
+        root.addView(section("Futebol"))
+        for (f in Football.values()) add(root, footballCard(f), 8)
+        root.addView(hint("Treinos à parte: não marcam dia no desafio."))
+
         root.addView(section("Calendário"))
         val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         for (r in 0 until 6) {
@@ -234,13 +247,58 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
+    // ---------------- futebol ----------------
+
+    private fun footballCard(f: Football): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = pressable(PANEL)
+        setPadding(dp(16), dp(14), dp(16), dp(14))
+        isClickable = true
+        val n = footballDates(f).size
+        addView(TextView(context).apply {
+            text = (if (f == Football.SHIELD) "🛡  " else "⚡  ") + f.title
+            setTextColor(Color.WHITE); textSize = 18f; typeface = Typeface.DEFAULT_BOLD
+        })
+        addView(TextView(context).apply {
+            text = (if (f == Football.SHIELD) "Posterior e virilha" else "Tiros curtos, no campo") +
+                " · ≈${f.plan(intermediate).minutes()} min · " + (if (n == 1) "1 treino feito" else "$n treinos feitos")
+            setTextColor(MUTED); textSize = 14f
+        })
+        setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            showPlan(f.plan(intermediate))
+        }
+    }
+
+    /** Avisos antes de começar: pouco descanso ou tiros sem ter fortalecido. */
+    private fun startFootball(p: DayPlan, f: Football) {
+        val warnings = mutableListOf<String>()
+        val shield = footballDates(Football.SHIELD).size
+        if (f == Football.SPEED && shield < Football.SHIELD_BEFORE_SPEED) {
+            warnings += "Você fez $shield de ${Football.SHIELD_BEFORE_SPEED} treinos de Blindagem. Dar tiro antes de fortalecer aumenta o risco de estirar de novo."
+        }
+        val last = footballDates(f).maxOrNull()
+        if (last != null && LocalDate.parse(last).plusDays(Football.GAP_DAYS).isAfter(LocalDate.now())) {
+            warnings += "Seu último treino de ${f.title} foi há menos de ${Football.GAP_DAYS} dias. O músculo precisa desse descanso."
+        }
+        if (warnings.isEmpty()) { startWorkout(p); return }
+        AlertDialog.Builder(this)
+            .setTitle("Melhor esperar um pouco")
+            .setMessage(warnings.joinToString("\n\n"))
+            .setPositiveButton("Voltar", null)
+            .setNegativeButton("Treinar mesmo assim") { _, _ -> startWorkout(p) }
+            .show()
+    }
+
     // ---------------- detalhes do dia ----------------
 
-    private fun showDay(day: Int) {
+    private fun showDay(day: Int) = showPlan(Program.day(day, intermediate))
+
+    private fun showPlan(plan: DayPlan) {
         screen = Screen.DAY
-        val plan = Program.day(day, intermediate)
+        val day = plan.day
         val root = column()
-        root.addView(topBar("Dia $day") { showHome() })
+        root.addView(topBar(if (plan.football != null) "Futebol" else "Dia $day") { showHome() })
 
         if (plan.rest) {
             root.addView(TextView(this).apply {
@@ -271,12 +329,19 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(0, dp(10), 0, 0)
         })
         root.addView(TextView(this).apply {
-            text = "≈ ${plan.minutes()} min · ${plan.rounds} rodadas · ${Program.REST}s de descanso entre exercícios"
+            text = if (plan.football == null) "≈ ${plan.minutes()} min · ${plan.rounds} rodadas · ${Program.REST}s de descanso entre exercícios"
+                else "≈ ${plan.minutes()} min · " + (if (plan.rounds == 1) "1 rodada" else "${plan.rounds} rodadas")
             setTextColor(MUTED); textSize = 14f
         })
+        plan.football?.let {
+            root.addView(hint(it.about))
+            root.addView(hint("⚠ Dor na coluna, fisgada ou dor forte: pare. Com lesão recente, passe num fisioterapeuta antes de começar."))
+        }
         root.addView(hint("Toque num exercício para ver como faz."))
 
-        for (s in plan.sets) {
+        // séries iguais (os tiros) aparecem numa linha só
+        for (s in plan.sets.distinctBy { it.exercise.id }) {
+            val times = plan.sets.count { it.exercise.id == s.exercise.id }
             val line = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -295,14 +360,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 text = s.exercise.name; setTextColor(Color.WHITE); textSize = 18f; typeface = Typeface.DEFAULT_BOLD
             })
             texts.addView(TextView(this).apply {
-                text = s.label(); setTextColor(ORANGE); textSize = 15f
+                text = if (times > 1) "$times × ${s.label()} · ${s.rest}s de descanso" else s.label()
+                setTextColor(ORANGE); textSize = 15f
             })
             line.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
             line.addView(TextView(this).apply { text = "ⓘ"; setTextColor(MUTED); textSize = 20f })
             add(root, line, 10)
         }
 
-        add(root, bigButton("▶  Começar treino", ORANGE) { startWorkout(plan) }, 22)
+        add(root, bigButton("▶  Começar treino", ORANGE) {
+            val f = plan.football
+            if (f != null) startFootball(plan, f) else startWorkout(plan)
+        }, 22)
         setScreen(root)
     }
 
@@ -510,8 +579,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (step >= seq.size - 1) {
             finishWorkout()
         } else {
+            val rest = current().rest
             step++
-            beginRest(Program.REST.toFloat())
+            beginRest(rest.toFloat())
         }
     }
 
@@ -535,7 +605,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (!paused) togglePause()
         AlertDialog.Builder(this)
             .setTitle("Sair do treino?")
-            .setMessage("O dia só fica marcado quando você termina o treino.")
+            .setMessage("O treino só fica marcado quando você termina.")
             .setPositiveButton("Sair") { _, _ -> showHome() }
             .setNegativeButton("Continuar treino") { _, _ -> if (!wasPaused) togglePause() }
             .setCancelable(false)
@@ -544,7 +614,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun finishWorkout() {
         val p = plan ?: return
-        markDone(p.day)
+        val f = p.football
+        if (f != null) markFootball(f) else markDone(p.day)
         stopWorkout()
         say("Treino concluído! Parabéns!", queue = true)
         screen = Screen.DONE
@@ -556,15 +627,16 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(0, dp(50), 0, 0)
         })
         root.addView(TextView(this).apply {
-            text = "Dia ${p.day} concluído!"
+            text = if (f != null) "${f.title}: treino concluído!" else "Dia ${p.day} concluído!"
             setTextColor(Color.WHITE); textSize = 28f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
         })
         root.addView(TextView(this).apply {
-            text = "✅ ${doneDays().size} de 30 dias\n🔥 ${streak()} dia(s) seguidos"
+            text = if (f != null) "⚽ Dias com esse treino: ${footballDates(f).size}\nDescanse pelo menos ${Football.GAP_DAYS} dias antes de repetir."
+                else "✅ ${doneDays().size} de 30 dias\n🔥 ${streak()} dia(s) seguidos"
             setTextColor(MUTED); textSize = 18f; gravity = Gravity.CENTER
             setPadding(0, dp(12), 0, 0)
         })
-        add(root, bigButton("Voltar ao calendário", ORANGE) { showHome() }, 36)
+        add(root, bigButton(if (f != null) "Voltar ao início" else "Voltar ao calendário", ORANGE) { showHome() }, 36)
         setScreen(root)
     }
 

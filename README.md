@@ -8,3 +8,4 @@ Desafio de 30 dias de calistenia, 10 minutos por dia, com foco em abdômen e que
 - Boneco animado mostrando cada movimento
 - Voz em português contando as repetições e o tempo
 - Nível iniciante ou intermediário, com carga que aumenta ao longo do mês
+- Futebol: treino de Blindagem (posterior e virilha) e de Velocidade (tiros curtos), à parte do desafio

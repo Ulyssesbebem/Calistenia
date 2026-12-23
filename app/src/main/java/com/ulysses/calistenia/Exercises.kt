@@ -31,7 +31,11 @@ class Exercise(
     val repsPerCycle: Int,
     val front: Boolean,
     val tip: String,
-    val poses: List<Pose>
+    val poses: List<Pose>,
+    /** objetos parados no cenário (banco, apoio): linhas x1, y1, x2, y2 */
+    val props: List<FloatArray> = emptyList(),
+    /** ponta do pé fixa no chão (x, y), para movimentos em que o calcanhar sobe */
+    val toe: FloatArray? = null
 ) {
     val cycle: Float get() = tempo * repsPerCycle
 }
@@ -128,23 +132,114 @@ object Exercises {
         )
     )
 
-    val all = listOf(polichinelo, agachamento, abdominal, prancha, escalador, elevacao, bicicleta, flexao, ponte, corrida)
+    // ---------------- futebol ----------------
+
+    val nordico = Exercise(
+        "nordico", "Nórdico", Kind.REPS, 3, 6.0f, 1, false,
+        "Ajoelhe em algo macio, com alguém segurando seus tornozelos ou os pés presos num móvel firme. Desça o tronco para a frente bem devagar, corpo reto do joelho à cabeça. Quando não aguentar mais, apoie as mãos no chão e empurre para voltar.",
+        listOf(
+            pose(60, 30, 60, 39, 55, 50, 49, 43, 56, 51, 50, 44, 60, 68, 60, 87, 79, 86, 61, 87, 80, 86),
+            pose(16, 50, 23, 56, 23, 68, 15, 66, 24, 69, 16, 67, 45, 75, 60, 87, 79, 86, 61, 87, 80, 86)
+        ),
+        props = listOf(floatArrayOf(74f, 82f, 88f, 82f), floatArrayOf(88f, 82f, 88f, 92f))
+    )
+
+    private const val COPENHAGUE_TIP =
+        "Prancha de lado, com a perna de cima apoiada num banco ou sofá. Suba o quadril e segure o corpo reto, apertando a perna de cima contra o banco. No começo apoie o joelho no banco, que é mais leve; depois passe para o pé."
+    private val copenhaguePoses = listOf(
+        pose(20, 62, 28, 67, 28, 86, 40, 87, 40, 62, 50, 69, 54, 71, 70, 82, 86, 87, 73, 69, 90, 68),
+        pose(20, 60, 28, 65, 28, 86, 40, 87, 40, 60, 50, 66, 54, 68, 70, 80, 86, 86, 73, 68, 90, 67)
+    )
+    private val banco = listOf(
+        floatArrayOf(68f, 73f, 95f, 73f), floatArrayOf(71f, 73f, 71f, 92f), floatArrayOf(92f, 73f, 92f, 92f)
+    )
+
+    val copenhagueDir = Exercise(
+        "copenhague_dir", "Copenhague, perna direita", Kind.TIME, 15, 3.0f, 1, false,
+        "Perna direita em cima. $COPENHAGUE_TIP", copenhaguePoses, props = banco
+    )
+    val copenhagueEsq = Exercise(
+        "copenhague_esq", "Copenhague, perna esquerda", Kind.TIME, 15, 3.0f, 1, false,
+        "Perna esquerda em cima. $COPENHAGUE_TIP", copenhaguePoses, props = banco
+    )
+
+    val afundo = Exercise(
+        "afundo", "Afundo alternado", Kind.REPS, 8, 2.8f, 2, false,
+        "Dê um passo à frente e desça até o joelho de trás quase tocar o chão, tronco reto. Volte e troque a perna. Cada perna conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 49, 37, 49, 50, 51, 37, 51, 50, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(50, 29, 50, 38, 49, 52, 49, 65, 51, 52, 51, 65, 50, 67, 44, 85, 29, 88, 69, 71, 70, 90),
+            pose(50, 14, 50, 23, 49, 37, 49, 50, 51, 37, 51, 50, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(50, 29, 50, 38, 49, 52, 49, 65, 51, 52, 51, 65, 50, 67, 69, 71, 70, 90, 44, 85, 29, 88)
+        )
+    )
+
+    val panturrilha = Exercise(
+        "panturrilha", "Panturrilha", Kind.REPS, 15, 2.0f, 1, false,
+        "Em pé, perto de uma parede para se equilibrar. Suba na ponta dos pés o máximo que der e desça devagar.",
+        listOf(
+            pose(47, 13, 47, 22, 46, 36, 46, 49, 48, 36, 48, 49, 47, 50, 47, 69, 46, 88, 47, 69, 46, 88),
+            pose(51, 4, 51, 13, 50, 27, 50, 40, 52, 27, 52, 40, 51, 41, 51, 60, 50, 79, 51, 60, 50, 79)
+        ),
+        toe = floatArrayOf(56f, 90f)
+    )
+
+    val trote = Exercise(
+        "trote", "Trote leve", Kind.TIME, 120, 0.5f, 2, false,
+        "Corra bem leve para esquentar, sem pressa. Não pule esta parte: músculo frio estira fácil.",
+        corrida.poses
+    )
+
+    private val sprintPoses = listOf(
+        pose(61, 15, 57, 24, 65, 34, 72, 25, 47, 32, 44, 43, 47, 51, 42, 69, 27, 82, 64, 57, 60, 75),
+        pose(61, 15, 57, 24, 47, 32, 44, 43, 65, 34, 72, 25, 47, 51, 64, 57, 60, 75, 42, 69, 27, 82)
+    )
+
+    val progressivo = Exercise(
+        "progressivo", "Tiro a 70%", Kind.TIME, 5, 0.32f, 2, false,
+        "Corra uns 20 metros acelerando aos poucos, sem dar tudo. Serve para preparar o posterior da coxa.",
+        sprintPoses
+    )
+
+    val tiro = Exercise(
+        "tiro", "Tiro de velocidade", Kind.TIME, 4, 0.25f, 2, false,
+        "Arranque com tudo por 10 a 20 metros e freie aos poucos, nunca de uma vez. Volte andando no descanso. Sentiu fisgada, pare o treino.",
+        sprintPoses
+    )
+
+    val all = listOf(
+        polichinelo, agachamento, abdominal, prancha, escalador, elevacao, bicicleta, flexao, ponte, corrida,
+        nordico, copenhagueDir, copenhagueEsq, afundo, panturrilha, trote, progressivo, tiro
+    )
 }
 
-class WorkSet(val exercise: Exercise, val amount: Int) {
+class WorkSet(
+    val exercise: Exercise,
+    val amount: Int,
+    /** segundos de descanso depois desta série */
+    val rest: Int = Program.REST
+) {
     val seconds: Float
         get() = if (exercise.kind == Kind.TIME) amount.toFloat() else amount * exercise.tempo
 
     fun label(): String = if (exercise.kind == Kind.TIME) "$amount segundos" else "$amount repetições"
 }
 
-class DayPlan(val day: Int, val rest: Boolean, val title: String, val sets: List<WorkSet>, val rounds: Int) {
+class DayPlan(
+    val day: Int,
+    val rest: Boolean,
+    val title: String,
+    val sets: List<WorkSet>,
+    val rounds: Int,
+    /** treino avulso de futebol; null = dia do desafio */
+    val football: Football? = null
+) {
     /** sequência completa: rodada 1 inteira, depois rodada 2 */
     val sequence: List<WorkSet> get() = (1..rounds).flatMap { sets }
 
     fun minutes(): Int {
         val seq = sequence
-        val total = seq.sumOf { it.seconds.toDouble() } + Program.REST * (seq.size - 1) + Program.PREP
+        val total = seq.sumOf { it.seconds.toDouble() } + seq.dropLast(1).sumOf { it.rest } + Program.PREP
         return (total / 60.0).roundToInt().coerceAtLeast(1)
     }
 }
@@ -172,5 +267,47 @@ object Program {
             WorkSet(ex, amount)
         }
         return DayPlan(day, false, if (day == DAYS) "Desafio final! $title" else title, sets, 2)
+    }
+}
+
+/** Treinos avulsos de futebol. Não contam como dia do desafio. */
+enum class Football(val key: String, val title: String, val about: String) {
+    SHIELD(
+        "futebol_blindagem", "Blindagem",
+        "Fortalece posterior, virilha e perna para parar de se machucar. Faça 2 vezes por semana, com pelo menos 2 dias entre um e outro. Você vai precisar de um banco ou sofá e de um apoio para os pés."
+    ),
+    SPEED(
+        "futebol_velocidade", "Velocidade",
+        "Tiros curtos para recuperar a arrancada. Faça na quadra ou no campo, com o celular no volume alto, no máximo 2 vezes por semana e nunca na véspera da pelada."
+    );
+
+    fun plan(intermediate: Boolean): DayPlan {
+        fun pick(beginner: Int, inter: Int) = if (intermediate) inter else beginner
+        return when (this) {
+            SHIELD -> DayPlan(0, false, title, listOf(
+                WorkSet(Exercises.corrida, 30),
+                WorkSet(Exercises.ponte, pick(12, 15)),
+                WorkSet(Exercises.nordico, pick(3, 5), 40),
+                WorkSet(Exercises.copenhagueDir, pick(15, 25)),
+                WorkSet(Exercises.copenhagueEsq, pick(15, 25)),
+                WorkSet(Exercises.afundo, pick(8, 12)),
+                WorkSet(Exercises.panturrilha, pick(15, 20))
+            ), 2, this)
+            SPEED -> DayPlan(0, false, title,
+                listOf(
+                    WorkSet(Exercises.trote, 120),
+                    WorkSet(Exercises.afundo, 8),
+                    WorkSet(Exercises.corrida, 20, 30)
+                ) + List(2) { WorkSet(Exercises.progressivo, 5, 60) } +
+                    List(pick(6, 8)) { WorkSet(Exercises.tiro, 4, 120) },
+                1, this)
+        }
+    }
+
+    companion object {
+        /** treinos de blindagem recomendados antes de começar os tiros (4 semanas) */
+        const val SHIELD_BEFORE_SPEED = 8
+        /** dias entre dois treinos iguais */
+        const val GAP_DAYS = 2L
     }
 }
