@@ -49,6 +49,10 @@ class FigureView(context: Context) : View(context) {
         paint.color = groundColor
         canvas.drawLine(ox + 4 * scale, oy + 92 * scale, ox + 96 * scale, oy + 92 * scale, paint)
 
+        // banco ou apoio
+        paint.strokeWidth = scale * 2.2f
+        for (l in ex.props) line(canvas, ox + l[0] * scale, oy + l[1] * scale, ox + l[2] * scale, oy + l[3] * scale)
+
         val w = scale * 4.2f
         paint.strokeWidth = w
 
@@ -66,6 +70,8 @@ class FigureView(context: Context) : View(context) {
         line(canvas, x(Pose.KR), y(Pose.KR), x(Pose.FR), y(Pose.FR))
         line(canvas, x(Pose.NECK), y(Pose.NECK), x(Pose.ER), y(Pose.ER))
         line(canvas, x(Pose.ER), y(Pose.ER), x(Pose.HR), y(Pose.HR))
+
+        ex.toe?.let { line(canvas, x(Pose.FR), y(Pose.FR), ox + it[0] * scale, oy + it[1] * scale) }
 
         // cabeça
         fill.color = bodyColor
