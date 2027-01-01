@@ -52,6 +52,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private val intermediate get() = prefs.getBoolean("intermediate", false)
 
+    /** true = exercícios em pé; false = desafio clássico, com exercícios no chão */
+    private val standing get() = prefs.getBoolean("standing", true)
+
     private fun doneDays(): Set<Int> =
         prefs.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet()
 
@@ -159,8 +162,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         )
         add(root, levelRow, 14)
 
+        // tipo de treino
+        add(root, row(42,
+            toggleButton("Em pé", standing) { setStanding(true) },
+            toggleButton("Clássico, com chão", !standing) { setStanding(false) }
+        ), 8)
+
         val allDone = done.size >= Program.DAYS
-        val plan = Program.day(next, intermediate)
+        val plan = Program.day(next, intermediate, standing)
         val label = when {
             allDone -> "🏆 Desafio completo! Refazer o dia 30"
             plan.rest -> "😴  Dia $next: descanso"
@@ -196,6 +205,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun setLevel(inter: Boolean) {
         prefs.edit().putBoolean("intermediate", inter).apply()
+        showHome()
+    }
+
+    private fun setStanding(on: Boolean) {
+        prefs.edit().putBoolean("standing", on).apply()
         showHome()
     }
 
@@ -292,7 +306,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     // ---------------- detalhes do dia ----------------
 
-    private fun showDay(day: Int) = showPlan(Program.day(day, intermediate))
+    private fun showDay(day: Int) = showPlan(Program.day(day, intermediate, standing))
 
     private fun showPlan(plan: DayPlan) {
         screen = Screen.DAY
