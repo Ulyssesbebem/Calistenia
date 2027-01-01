@@ -132,6 +132,94 @@ object Exercises {
         )
     )
 
+    // ---------------- em pé, sem salto e sem deitar ----------------
+
+    val joelhoGuarda = Exercise(
+        "joelho_guarda", "Joelho alto em guarda", Kind.REPS, 16, 1.6f, 2, false,
+        "Punhos fechados na frente do rosto. Suba um joelho até a altura do quadril e leve os cotovelos na direção dele, apertando a barriga e soltando o ar. Desça devagar e troque a perna. Cada perna conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 56, 35, 62, 23, 58, 34, 65, 23, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(57, 17, 54, 25, 60, 37, 66, 25, 62, 36, 69, 25, 49, 52, 50, 71, 50, 90, 66, 43, 68, 62),
+            pose(50, 14, 50, 23, 56, 35, 62, 23, 58, 34, 65, 23, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(57, 17, 54, 25, 60, 37, 66, 25, 62, 36, 69, 25, 49, 52, 66, 43, 68, 62, 51, 71, 51, 90)
+        )
+    )
+
+    val socos = Exercise(
+        "socos", "Socos alternados", Kind.TIME, 25, 0.7f, 2, false,
+        "Um pé na frente do outro, joelhos soltos. Soque para a frente na altura do ombro, um braço de cada vez, e volte a mão para o rosto. Barriga firme, sem travar o cotovelo. Na segunda rodada, troque o pé da frente.",
+        listOf(
+            pose(51, 15, 50, 24, 63, 25, 76, 25, 57, 35, 63, 24, 48, 53, 41, 71, 36, 89, 58, 69, 58, 89),
+            pose(51, 15, 50, 24, 56, 35, 62, 24, 63, 25, 76, 25, 48, 53, 41, 71, 36, 89, 58, 69, 58, 89)
+        )
+    )
+
+    val cruzadoEmPe = Exercise(
+        "cruzado_em_pe", "Abdominal cruzado em pé", Kind.REPS, 16, 1.7f, 2, true,
+        "Mãos ao lado da cabeça. Suba um joelho e gire o tronco, levando o cotovelo oposto na direção dele. Não puxe o pescoço. Cada lado conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 38, 18, 44, 10, 62, 18, 56, 10, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(46, 19, 48, 27, 42, 39, 39, 26, 60, 21, 53, 13, 50, 52, 47, 71, 46, 90, 38, 46, 44, 64),
+            pose(50, 14, 50, 23, 38, 18, 44, 10, 62, 18, 56, 10, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(54, 19, 52, 27, 40, 21, 47, 13, 58, 39, 61, 26, 50, 52, 62, 46, 56, 64, 53, 71, 54, 90)
+        )
+    )
+
+    val lateralEmPe = Exercise(
+        "lateral_em_pe", "Abdominal lateral em pé", Kind.REPS, 16, 1.7f, 2, true,
+        "Mãos ao lado da cabeça. Abra o joelho para o lado e incline o tronco, encostando o cotovelo do mesmo lado nele. Aperte a lateral da barriga. Cada lado conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 38, 18, 44, 10, 62, 18, 56, 10, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(60, 17, 55, 25, 46, 15, 54, 10, 66, 35, 67, 22, 50, 52, 47, 71, 46, 90, 67, 45, 65, 63),
+            pose(50, 14, 50, 23, 38, 18, 44, 10, 62, 18, 56, 10, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(40, 17, 45, 25, 34, 35, 33, 22, 54, 15, 46, 10, 50, 52, 33, 45, 35, 63, 53, 71, 54, 90)
+        )
+    )
+
+    val puxada = Exercise(
+        "puxada", "Puxada com joelho", Kind.REPS, 16, 1.6f, 2, false,
+        "Braços esticados para cima. Puxe as mãos para baixo enquanto sobe um joelho, como se quebrasse um cabo de vassoura na coxa. Volte e troque a perna. Cada perna conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 56, 12, 61, 2, 57, 12, 62, 2, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(56, 17, 53, 25, 55, 38, 68, 39, 56, 38, 69, 39, 49, 52, 50, 71, 50, 90, 66, 43, 68, 62),
+            pose(50, 14, 50, 23, 56, 12, 61, 2, 57, 12, 62, 2, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(56, 17, 53, 25, 55, 38, 68, 39, 56, 38, 69, 39, 49, 52, 66, 43, 68, 62, 51, 71, 51, 90)
+        )
+    )
+
+    val chute = Exercise(
+        "chute", "Chute frontal", Kind.REPS, 10, 2.4f, 2, false,
+        "Em guarda, suba o joelho e estique a perna para a frente, sem dar tranco. Chute só até a altura que conseguir com o tronco firme. Se desequilibrar, apoie uma mão na parede. Cada perna conta 1.",
+        listOf(
+            pose(50, 14, 50, 23, 56, 35, 62, 23, 58, 34, 65, 23, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(50, 14, 49, 23, 55, 35, 61, 23, 57, 34, 64, 23, 49, 52, 50, 71, 50, 90, 66, 43, 68, 62),
+            pose(45, 15, 46, 24, 52, 36, 58, 24, 54, 35, 61, 24, 50, 52, 50, 71, 50, 90, 68, 46, 86, 40),
+            pose(50, 14, 50, 23, 56, 35, 62, 23, 58, 34, 65, 23, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(50, 14, 49, 23, 55, 35, 61, 23, 57, 34, 64, 23, 49, 52, 66, 43, 68, 62, 51, 71, 51, 90),
+            pose(45, 15, 46, 24, 52, 36, 58, 24, 54, 35, 61, 24, 50, 52, 68, 46, 86, 40, 51, 71, 51, 90)
+        )
+    )
+
+    val passoLateral = Exercise(
+        "passo_lateral", "Polichinelo sem salto", Kind.TIME, 25, 1.1f, 2, true,
+        "Dê um passo para o lado subindo os braços, volte e troque o lado. Sem pular, num ritmo constante.",
+        listOf(
+            pose(50, 14, 50, 23, 43, 34, 41, 46, 57, 34, 59, 46, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(51, 15, 51, 24, 42, 14, 37, 3, 60, 14, 65, 3, 51, 53, 48, 72, 46, 90, 59, 71, 67, 89),
+            pose(50, 14, 50, 23, 43, 34, 41, 46, 57, 34, 59, 46, 50, 52, 47, 71, 46, 90, 53, 71, 54, 90),
+            pose(49, 15, 49, 24, 40, 14, 35, 3, 58, 14, 63, 3, 49, 53, 41, 71, 33, 89, 52, 72, 54, 90)
+        )
+    )
+
+    val bomDia = Exercise(
+        "bom_dia", "Bom dia", Kind.REPS, 12, 2.6f, 1, false,
+        "Mãos ao lado da cabeça, joelhos levemente dobrados. Empurre o quadril para trás e incline o tronco com as costas retas, até sentir puxar atrás da coxa. Volte apertando o bumbum. Não arredonde a coluna.",
+        listOf(
+            pose(50, 14, 50, 23, 59, 17, 48, 11, 60, 18, 49, 12, 50, 52, 50, 71, 50, 90, 51, 71, 51, 90),
+            pose(77, 38, 68, 42, 79, 48, 78, 35, 80, 49, 79, 36, 41, 53, 48, 71, 50, 90, 49, 71, 51, 90)
+        )
+    )
+
     // ---------------- futebol ----------------
 
     val nordico = Exercise(
@@ -209,6 +297,7 @@ object Exercises {
 
     val all = listOf(
         polichinelo, agachamento, abdominal, prancha, escalador, elevacao, bicicleta, flexao, ponte, corrida,
+        joelhoGuarda, socos, cruzadoEmPe, lateralEmPe, puxada, chute, passoLateral, bomDia,
         nordico, copenhagueDir, copenhagueEsq, afundo, panturrilha, trote, progressivo, tiro
     )
 }
@@ -250,13 +339,21 @@ object Program {
     const val PREP = 10
     val restDays = setOf(7, 14, 21, 28)
 
-    private val plans = listOf(
+    /** tudo em pé, sem salto e sem deitar */
+    private val standingPlans = listOf(
+        "Abdômen em pé" to listOf(Exercises.passoLateral, Exercises.joelhoGuarda, Exercises.cruzadoEmPe, Exercises.socos, Exercises.lateralEmPe),
+        "Corpo todo em pé" to listOf(Exercises.puxada, Exercises.agachamento, Exercises.socos, Exercises.chute, Exercises.bomDia),
+        "Pernas e abdômen em pé" to listOf(Exercises.passoLateral, Exercises.afundo, Exercises.joelhoGuarda, Exercises.agachamento, Exercises.cruzadoEmPe)
+    )
+
+    private val classicPlans = listOf(
         "Abdômen e cardio" to listOf(Exercises.polichinelo, Exercises.abdominal, Exercises.escalador, Exercises.elevacao, Exercises.prancha),
         "Corpo todo" to listOf(Exercises.corrida, Exercises.agachamento, Exercises.flexao, Exercises.bicicleta, Exercises.prancha),
         "Pernas e abdômen" to listOf(Exercises.polichinelo, Exercises.ponte, Exercises.abdominal, Exercises.escalador, Exercises.agachamento)
     )
 
-    fun day(day: Int, intermediate: Boolean): DayPlan {
+    fun day(day: Int, intermediate: Boolean, standing: Boolean): DayPlan {
+        val plans = if (standing) standingPlans else classicPlans
         if (day in restDays) return DayPlan(day, true, "Descanso", emptyList(), 0)
         val trainingIndex = (1 until day).count { it !in restDays }
         val (title, list) = plans[trainingIndex % plans.size]
