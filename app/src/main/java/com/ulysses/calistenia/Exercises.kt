@@ -35,7 +35,9 @@ class Exercise(
     /** objetos parados no cenário (banco, apoio): linhas x1, y1, x2, y2 */
     val props: List<FloatArray> = emptyList(),
     /** ponta do pé fixa no chão (x, y), para movimentos em que o calcanhar sobe */
-    val toe: FloatArray? = null
+    val toe: FloatArray? = null,
+    /** de lado, virado para a esquerda ou de barriga para baixo */
+    val facesLeft: Boolean = false
 ) {
     val cycle: Float get() = tempo * repsPerCycle
 }
@@ -75,7 +77,8 @@ object Exercises {
         listOf(
             pose(20, 66, 28, 71, 28, 86, 40, 87, 29, 86, 41, 87, 54, 74, 72, 80, 90, 86, 73, 80, 91, 86),
             pose(20, 65, 28, 70, 28, 86, 40, 87, 29, 86, 41, 87, 54, 72, 72, 79, 90, 86, 73, 79, 91, 86)
-        )
+        ),
+        facesLeft = true
     )
 
     val escalador = Exercise(
@@ -84,7 +87,8 @@ object Exercises {
         listOf(
             pose(20, 54, 28, 60, 28, 72, 28, 86, 29, 72, 29, 86, 54, 66, 72, 74, 90, 82, 40, 78, 56, 84),
             pose(20, 54, 28, 60, 28, 72, 28, 86, 29, 72, 29, 86, 54, 66, 40, 78, 56, 84, 72, 74, 90, 82)
-        )
+        ),
+        facesLeft = true
     )
 
     val elevacao = Exercise(
@@ -111,7 +115,8 @@ object Exercises {
         listOf(
             pose(20, 52, 28, 58, 28, 72, 28, 86, 29, 72, 29, 86, 54, 66, 71, 74, 89, 82, 72, 74, 90, 82),
             pose(19, 73, 27, 77, 38, 74, 28, 86, 39, 74, 29, 86, 53, 80, 71, 83, 89, 86, 72, 83, 90, 86)
-        )
+        ),
+        facesLeft = true
     )
 
     val ponte = Exercise(
@@ -229,7 +234,8 @@ object Exercises {
             pose(60, 30, 60, 39, 55, 50, 49, 43, 56, 51, 50, 44, 60, 68, 60, 87, 79, 86, 61, 87, 80, 86),
             pose(16, 50, 23, 56, 23, 68, 15, 66, 24, 69, 16, 67, 45, 75, 60, 87, 79, 86, 61, 87, 80, 86)
         ),
-        props = listOf(floatArrayOf(74f, 82f, 88f, 82f), floatArrayOf(88f, 82f, 88f, 92f))
+        props = listOf(floatArrayOf(74f, 82f, 88f, 82f), floatArrayOf(88f, 82f, 88f, 92f)),
+        facesLeft = true
     )
 
     private const val COPENHAGUE_TIP =
@@ -243,11 +249,11 @@ object Exercises {
     )
 
     val copenhagueDir = Exercise(
-        "copenhague_dir", "Copenhague, perna direita", Kind.TIME, 15, 3.0f, 1, false,
+        "copenhague_dir", "Copenhague, perna direita", Kind.TIME, 15, 3.0f, 1, true,
         "Perna direita em cima. $COPENHAGUE_TIP", copenhaguePoses, props = banco
     )
     val copenhagueEsq = Exercise(
-        "copenhague_esq", "Copenhague, perna esquerda", Kind.TIME, 15, 3.0f, 1, false,
+        "copenhague_esq", "Copenhague, perna esquerda", Kind.TIME, 15, 3.0f, 1, true,
         "Perna esquerda em cima. $COPENHAGUE_TIP", copenhaguePoses, props = banco
     )
 
